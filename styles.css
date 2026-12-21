@@ -146,10 +146,11 @@ a {
 }
 
 .brand-emblem {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  filter: drop-shadow(0 6px 18px rgba(227, 183, 126, 0.25));
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(227, 183, 126, 0.28));
 }
 
 .brand-text {
@@ -229,38 +230,18 @@ a {
   box-shadow: 0 0 14px var(--gold);
 }
 
-.wordmark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 18px 0 0;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 0.92;
+.hero-logo {
+  margin: clamp(18px, 3vw, 30px) auto 0;
+  width: clamp(252px, 30vw, 372px);
+  max-width: 100%;
+  line-height: 0;
 }
 
-.wordmark-arcadia {
-  font-size: clamp(4.2rem, 13.5vw, 9.2rem);
-  letter-spacing: -0.02em;
-  padding-bottom: 0.04em;
-  background: linear-gradient(180deg, #ffffff 4%, #ffe9cf 42%, #e3b77e 78%, #a4b0ff 122%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 14px 64px rgba(227, 183, 126, 0.18));
-}
-
-.wordmark-music {
-  margin-top: clamp(2px, 0.8vw, 8px);
-  font-size: clamp(0.98rem, 2.6vw, 1.72rem);
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  text-indent: 0.34em;
-  color: var(--gold-bright);
-  opacity: 0.92;
+.hero-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 68px rgba(227, 183, 126, 0.18)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
 }
 
 .tagline {
@@ -270,6 +251,18 @@ a {
   font-size: clamp(15px, 1.9vw, 17px);
   line-height: 1.62;
   word-break: keep-all;
+}
+
+.tagline .motto {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.32em;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--gold-bright);
 }
 
 .tagline .en {
@@ -492,6 +485,16 @@ a {
   line-height: 1.05;
   letter-spacing: -0.005em;
   overflow-wrap: anywhere;
+}
+
+.artist-motto {
+  margin: 5px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--gold-bright);
+  opacity: 0.92;
 }
 
 .artist-tagline {
@@ -1463,10 +1466,19 @@ a {
 }
 
 .footer-brand img {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   flex: none;
-  opacity: 0.9;
+  object-fit: contain;
+  opacity: 0.92;
+}
+
+.footer-motto {
+  display: inline;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05em;
 }
 
 .footer-inner p {
@@ -1588,8 +1600,8 @@ a {
   }
 
   .brand-emblem {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
   }
 
   .brand-name {
@@ -1621,9 +1633,13 @@ a {
     font-size: 10px;
   }
 
-  .wordmark-music {
-    letter-spacing: 0.26em;
-    text-indent: 0.26em;
+  .hero-logo {
+    width: min(264px, 70vw);
+    margin-top: 18px;
+  }
+
+  .tagline .motto {
+    font-size: 1.2em;
   }
 
   .hero-actions {
@@ -1668,6 +1684,10 @@ a {
 
   .artist-name {
     font-size: 1.65rem;
+  }
+
+  .artist-motto {
+    font-size: 0.98rem;
   }
 
   .artist-tagline {

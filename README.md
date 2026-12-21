@@ -5,6 +5,8 @@
 The official **Arcadia Music Labs** Label Listening Station — one refined place to listen to every
 release from the label with playable Spotify and YouTube embeds.
 
+*"Story is alive in the music."*
+
 - Founding artist: **enosentra** — https://open.spotify.com/artist/4MKgRTEYrfeQdI6h3dPcb3
 - YouTube: https://www.youtube.com/@enosentra-music
 
@@ -28,10 +30,11 @@ release from the label with playable Spotify and YouTube embeds.
 index.html            page markup + meta tags
 styles.css            "midnight listening room" theme (warm gold / cool periwinkle accents)
 app.js                ARTISTS + TRACKS catalog data, roster, filters, search, dock player
-assets/emblem.svg     Arcadia Music Labs emblem
-assets/favicon.svg    favicon
-assets/apple-touch-icon.png
-assets/og-image.jpg   1200×630 social preview
+assets/arcadia-logo.png    official Arcadia Music Labs logo — transparent PNG (hero)
+assets/arcadia-emblem.png  official arch emblem — transparent PNG (navbar, footer, icons)
+assets/favicon.png         favicon (128×128, emblem on midnight)
+assets/apple-touch-icon.png  180×180 home-screen icon (emblem on midnight #0B0E17)
+assets/og-image.jpg        1200×630 social preview
 assets/covers/        640×640 cover art
 .nojekyll             keep for GitHub Pages
 ```
@@ -86,7 +89,8 @@ assets/covers/        640×640 cover art
 
 ## Updating the social preview
 
-`assets/og-image.jpg` is 1200×630. Keep the wordmark, emblem, tagline and collaged covers in sync
+`assets/og-image.jpg` is 1200×630, built with `make_og.py` in the handoff folder from the official
+transparent logo + collaged covers. Keep the logo, tagline and covers in sync
 whenever the label name or roster changes, and leave the image at
 `https://mirgadia-bot.github.io/enosentra-station/assets/og-image.jpg`.
 

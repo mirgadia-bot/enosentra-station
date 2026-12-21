@@ -12,6 +12,7 @@
       id: "enosentra",
       name: "enosentra",
       role: "Founding Artist",
+      motto: "Story is alive in the music.",
       tagline: "밤의 신스, 포크, 그리고 늦은 밤의 이야기.",
       taglineEn: "Night-time synth, folk, and late-night stories.",
       bio: "아르카디아 뮤직 랩스의 창립 아티스트. 몽환적인 신스팝과 따뜻한 포크 발라드, 재즈 힙합을 넘나드는 곡들을 들려줍니다.",
@@ -461,6 +462,14 @@
       var name = document.createElement("h3");
       name.className = "artist-name";
       name.textContent = artist.name;
+
+      if (artist.motto) {
+        var motto = document.createElement("p");
+        motto.className = "artist-motto";
+        motto.lang = "en";
+        motto.textContent = artist.motto;
+        info.appendChild(motto);
+      }
 
       var tagline = document.createElement("p");
       tagline.className = "artist-tagline";
