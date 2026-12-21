@@ -1,14 +1,33 @@
-/* enosentra — Listening Station */
+/* Arcadia Music Labs — Listening Station */
 (function () {
   "use strict";
 
-  var ARTIST_SPOTIFY = "https://open.spotify.com/artist/4MKgRTEYrfeQdI6h3dPcb3";
-  var ARTIST_YOUTUBE = "https://www.youtube.com/@enosentra-music";
+  /* --------------------------------------------------------------------------
+     Roster — add an artist here, then tag their tracks with artistId below.
+     Track counts, roster cards and (when >1 artist) artist filter chips are
+     generated automatically.
+     -------------------------------------------------------------------------- */
+  var ARTISTS = [
+    {
+      id: "enosentra",
+      name: "enosentra",
+      role: "Founding Artist",
+      tagline: "밤의 신스, 포크, 그리고 늦은 밤의 이야기.",
+      taglineEn: "Night-time synth, folk, and late-night stories.",
+      bio: "아르카디아 뮤직 랩스의 창립 아티스트. 몽환적인 신스팝과 따뜻한 포크 발라드, 재즈 힙합을 넘나드는 곡들을 들려줍니다.",
+      spotify: "https://open.spotify.com/artist/4MKgRTEYrfeQdI6h3dPcb3",
+      youtube: "https://www.youtube.com/@enosentra-music",
+      avatar: "",
+      accentFrom: "#f2b980",
+      accentTo: "#8ea2ff"
+    }
+  ];
 
   /* Public catalog only: title, public track IDs, public cover art, mood tag. */
   var TRACKS = [
     {
       id: "o-santa",
+      artistId: "enosentra",
       title: "오, 산타",
       spotify: "2Xnv6KE4u1H8QD6tQUtfrJ",
       youtube: "ROj9V6-SOoc",
@@ -19,6 +38,7 @@
     },
     {
       id: "dig-eat-run",
+      artistId: "enosentra",
       title: "Dig, Eat, Run!",
       spotify: "2mon02zIwgvUcmE0HKOfB2",
       youtube: "BFzvmgvHBBY",
@@ -29,6 +49,7 @@
     },
     {
       id: "doraoneun-gogae",
+      artistId: "enosentra",
       title: "돌아오는 고개",
       spotify: "3JSrypK7NiDBh4jx4DNSQi",
       youtube: "e-g_uBXVUsE",
@@ -39,6 +60,7 @@
     },
     {
       id: "the-bells-within",
+      artistId: "enosentra",
       title: "The Bells Within",
       spotify: "2syDkAiS10b3bh5VffGpHk",
       youtube: "Zf1Rz2b37ok",
@@ -49,6 +71,7 @@
     },
     {
       id: "angae",
+      artistId: "enosentra",
       title: "안개 너머의 계절",
       spotify: "3n2W99zJ5PrTnKPd3fnYhJ",
       youtube: "gBNE6trrNbw",
@@ -59,6 +82,7 @@
     },
     {
       id: "yeonriji",
+      artistId: "enosentra",
       title: "연리지의 밤",
       spotify: "5WEGp9fdF77cPdieHT4JyY",
       youtube: "dh9rF7M6bcA",
@@ -69,6 +93,7 @@
     },
     {
       id: "christmas-if-only",
+      artistId: "enosentra",
       title: "Christmas, If Only in a Dream",
       spotify: "4otDmRU5chSbBhqXYSMXxo",
       youtube: "oDefL0R7JHQ",
@@ -79,6 +104,7 @@
     },
     {
       id: "bakhamat",
+      artistId: "enosentra",
       title: "안녕은 박하맛",
       spotify: "1ikVkl9PecNnmzKu8S4YuB",
       youtube: "oW-f_yM9eiw",
@@ -89,6 +115,7 @@
     },
     {
       id: "tell-me",
+      artistId: "enosentra",
       title: "Tell Me If You Can Understand Me",
       spotify: "7jx74FP6skrAd1PrFxdwTx",
       youtube: "cN3ZB86QxTo",
@@ -99,6 +126,7 @@
     },
     {
       id: "il-sang",
+      artistId: "enosentra",
       title: "일상의 한 켠에 서서",
       spotify: "79awfXJt6PJlPpp5uuQFT5",
       youtube: "1dwGt4DNGoQ",
@@ -109,6 +137,7 @@
     },
     {
       id: "himnae",
+      artistId: "enosentra",
       title: "힘을 내, 이 바보야",
       spotify: "5dwgCFiEPFhpsJuoPQ3qDC",
       youtube: "icrj_3LDwuo",
@@ -119,6 +148,7 @@
     },
     {
       id: "gwanchal",
+      artistId: "enosentra",
       title: "관찰 오류",
       spotify: "2XOqneXzG7GhoH2BAzDROv",
       youtube: "d-x61ZY1WZE",
@@ -129,6 +159,7 @@
     },
     {
       id: "yeongyang",
+      artistId: "enosentra",
       title: "영양의 밤을 걷다",
       spotify: "74ykdIxisvDZ40kZ5m02Mv",
       youtube: "p2JJYiCK1xU",
@@ -139,6 +170,7 @@
     },
     {
       id: "ramyeon",
+      artistId: "enosentra",
       title: "라면, 면발의 미학",
       spotify: "2xfYwVM9wvusEQFr8i5smq",
       youtube: "asawj9UzStU",
@@ -149,6 +181,7 @@
     },
     {
       id: "eoneu-gorae",
+      artistId: "enosentra",
       title: "어느 고래의 노래",
       spotify: "2ysvSYxlz3QwESGdGY1Wh7",
       youtube: "a0oma3eB99I",
@@ -159,6 +192,7 @@
     },
     {
       id: "at-your-own-pace",
+      artistId: "enosentra",
       title: "At Your Own Pace",
       spotify: "5zDPB0zO2QjN5aV7SznJXb",
       youtube: "JhinYHGLvIM",
@@ -169,6 +203,7 @@
     },
     {
       id: "stay-here",
+      artistId: "enosentra",
       title: "Stay here",
       spotify: "2KDN4OkfOF1ODQ0LLyEo70",
       youtube: "l3QPjpi8gWs",
@@ -179,6 +214,7 @@
     },
     {
       id: "naeil",
+      artistId: "enosentra",
       title: "내일은 내일이 알겠지",
       spotify: "5O5E9c98BgL6jrgYTAtTS7",
       youtube: "wM4tt_gOrMM",
@@ -189,6 +225,7 @@
     },
     {
       id: "run-it-back",
+      artistId: "enosentra",
       title: "Run It Back, Change One Thing",
       spotify: "2rOwJrBVmXJ0OQ0ig50wUn",
       youtube: "hwvZIA2HV3E",
@@ -199,6 +236,7 @@
     },
     {
       id: "yuseul",
+      artistId: "enosentra",
       title: "유슬 (流瑟)",
       spotify: "0n7gLmJFFJQaeFFpu6HXEO",
       youtube: "Pmj8-eZx1VQ",
@@ -209,6 +247,7 @@
     },
     {
       id: "i-might-be-late",
+      artistId: "enosentra",
       title: "I Might Be Late, But I'll Be Here",
       spotify: "2mvMKLK4yp6xW3EfoYiL0t",
       youtube: "P0g-OuMIJ-Y",
@@ -219,6 +258,7 @@
     },
     {
       id: "far-from-arcadia",
+      artistId: "enosentra",
       title: "Far From the Melody of Arcadia",
       spotify: "6F5DaTJetybtC48SpmbE5x",
       youtube: "eM9y3f1ay6s",
@@ -242,7 +282,9 @@
   var state = {
     trackId: TRACKS[0].id,
     source: TRACKS[0].spotify ? "spotify" : "youtube",
-    filter: "all"
+    filter: "all",
+    artist: "all",
+    search: ""
   };
 
   var el = {
@@ -252,15 +294,26 @@
     dockDesc: document.getElementById("dockDesc"),
     dockTag: document.getElementById("dockTag"),
     dockDate: document.getElementById("dockDate"),
+    dockArtist: document.getElementById("dockArtist"),
+    dockPosition: document.getElementById("dockPosition"),
     dockPlayer: document.getElementById("dockPlayer"),
     dockExternal: document.getElementById("dockExternal"),
     frame: document.getElementById("playerFrame"),
     sourceToggle: document.getElementById("sourceToggle"),
+    rosterGrid: document.getElementById("rosterGrid"),
     filters: document.getElementById("filters"),
+    artistFilters: document.getElementById("artistFilters"),
+    catalogArtist: document.getElementById("catalogArtist"),
+    searchInput: document.getElementById("searchInput"),
+    searchClear: document.getElementById("searchClear"),
     grid: document.getElementById("trackGrid"),
     emptyNote: document.getElementById("emptyNote"),
     shareBtn: document.getElementById("shareBtn"),
     shareBtnLabel: document.getElementById("shareBtnLabel"),
+    shuffleBtn: document.getElementById("shuffleBtn"),
+    prevBtn: document.getElementById("prevBtn"),
+    nextBtn: document.getElementById("nextBtn"),
+    copyTrackBtn: document.getElementById("copyTrackBtn"),
     toast: document.getElementById("toast"),
     heroStats: document.getElementById("heroStats")
   };
@@ -268,11 +321,35 @@
   var toastTimer = null;
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* ---------- Lookups ---------- */
   function findTrack(id) {
     for (var i = 0; i < TRACKS.length; i++) {
       if (TRACKS[i].id === id) return TRACKS[i];
     }
     return null;
+  }
+
+  function findArtist(id) {
+    for (var i = 0; i < ARTISTS.length; i++) {
+      if (ARTISTS[i].id === id) return ARTISTS[i];
+    }
+    return null;
+  }
+
+  function findFilter(key) {
+    for (var i = 0; i < FILTERS.length; i++) {
+      if (FILTERS[i].key === key) return FILTERS[i];
+    }
+    return FILTERS[0];
+  }
+
+  function artistName(track) {
+    var artist = findArtist(track.artistId);
+    return artist ? artist.name : track.artistId || "";
+  }
+
+  function artistTrackCount(artistId) {
+    return TRACKS.filter(function (t) { return t.artistId === artistId; }).length;
   }
 
   function formatDate(iso) {
@@ -297,6 +374,35 @@
     return "https://www.youtube.com/watch?v=" + track.youtube;
   }
 
+  /* ---------- Matching ---------- */
+  function matchesArtist(track, artistId) {
+    return artistId === "all" || track.artistId === artistId;
+  }
+
+  function matchesSearch(track, query) {
+    if (!query) return true;
+    var tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var haystack = [track.title, track.desc, track.tag, artistName(track)].join(" ").toLowerCase();
+    for (var i = 0; i < tokens.length; i++) {
+      if (haystack.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function getVisibleTracks() {
+    var filter = findFilter(state.filter);
+    return TRACKS.filter(function (t) {
+      return matchesArtist(t, state.artist) && filter.match(t) && matchesSearch(t, state.search);
+    });
+  }
+
+  /* The list Prev / Next / Shuffle cruise through: current catalog view,
+     falling back to the whole catalog when the view is empty. */
+  function getSequence() {
+    var visible = getVisibleTracks();
+    return visible.length ? visible : TRACKS;
+  }
+
   /* ---------- Hero stats ---------- */
   function renderStats() {
     if (!el.heroStats) return;
@@ -305,14 +411,191 @@
     var sourceText = onSpotify === TRACKS.length && onYoutube === TRACKS.length
       ? "Spotify & YouTube"
       : onSpotify + " on Spotify · " + onYoutube + " on YouTube";
-    el.heroStats.textContent = TRACKS.length + " tracks · " + sourceText + " · 2026";
+    var artistText = ARTISTS.length + (ARTISTS.length === 1 ? " artist" : " artists");
+    el.heroStats.textContent = TRACKS.length + " tracks · " + artistText + " · " + sourceText + " · 2026";
+  }
+
+  /* ---------- Roster ---------- */
+  function makeArtistAvatar(artist) {
+    var avatar = document.createElement("div");
+    avatar.className = "artist-avatar";
+    avatar.style.setProperty("--av-from", artist.accentFrom || "#f2b980");
+    avatar.style.setProperty("--av-to", artist.accentTo || "#8ea2ff");
+    if (artist.avatar) {
+      var img = document.createElement("img");
+      img.src = artist.avatar;
+      img.alt = artist.name + " 프로필";
+      img.width = 240;
+      img.height = 240;
+      img.loading = "lazy";
+      avatar.appendChild(img);
+    } else {
+      var mono = document.createElement("span");
+      mono.className = "artist-monogram";
+      mono.setAttribute("aria-hidden", "true");
+      mono.textContent = artist.name.charAt(0).toUpperCase();
+      avatar.appendChild(mono);
+    }
+    return avatar;
+  }
+
+  function renderRoster() {
+    el.rosterGrid.textContent = "";
+    ARTISTS.forEach(function (artist) {
+      var count = artistTrackCount(artist.id);
+      var card = document.createElement("article");
+      card.className = "artist-card";
+      card.dataset.artist = artist.id;
+      card.style.setProperty("--av-from", artist.accentFrom || "#f2b980");
+      card.style.setProperty("--av-to", artist.accentTo || "#8ea2ff");
+
+      card.appendChild(makeArtistAvatar(artist));
+
+      var info = document.createElement("div");
+      info.className = "artist-info";
+
+      var role = document.createElement("p");
+      role.className = "artist-role";
+      role.textContent = artist.role || "Artist";
+
+      var name = document.createElement("h3");
+      name.className = "artist-name";
+      name.textContent = artist.name;
+
+      var tagline = document.createElement("p");
+      tagline.className = "artist-tagline";
+      tagline.textContent = artist.tagline || "";
+      if (artist.taglineEn) {
+        var en = document.createElement("span");
+        en.className = "artist-tagline-en";
+        en.lang = "en";
+        en.textContent = artist.taglineEn;
+        tagline.appendChild(en);
+      }
+
+      var bio = document.createElement("p");
+      bio.className = "artist-bio";
+      bio.textContent = artist.bio || "";
+
+      var meta = document.createElement("div");
+      meta.className = "artist-meta";
+      var countChip = document.createElement("span");
+      countChip.className = "artist-meta-chip";
+      countChip.textContent = count + (count === 1 ? " track" : " tracks");
+      meta.appendChild(countChip);
+      if (artist.role) {
+        var roleChip = document.createElement("span");
+        roleChip.className = "artist-meta-chip";
+        roleChip.textContent = artist.role;
+        meta.appendChild(roleChip);
+      }
+
+      info.appendChild(role);
+      info.appendChild(name);
+      info.appendChild(tagline);
+      info.appendChild(bio);
+      info.appendChild(meta);
+
+      var actions = document.createElement("div");
+      actions.className = "artist-actions";
+
+      if (artist.spotify) {
+        var sp = document.createElement("a");
+        sp.className = "artist-action artist-action-spotify";
+        sp.href = artist.spotify;
+        sp.target = "_blank";
+        sp.rel = "noopener noreferrer";
+        sp.textContent = "Spotify Artist ↗";
+        actions.appendChild(sp);
+      }
+      if (artist.youtube) {
+        var yt = document.createElement("a");
+        yt.className = "artist-action artist-action-youtube";
+        yt.href = artist.youtube;
+        yt.target = "_blank";
+        yt.rel = "noopener noreferrer";
+        yt.textContent = "YouTube Channel ↗";
+        actions.appendChild(yt);
+      }
+      var view = document.createElement("button");
+      view.type = "button";
+      view.className = "artist-action artist-action-view";
+      view.dataset.viewArtist = artist.id;
+      view.textContent = "View tracks ↓";
+      actions.appendChild(view);
+
+      card.appendChild(info);
+      card.appendChild(actions);
+      el.rosterGrid.appendChild(card);
+    });
+  }
+
+  /* ---------- Artist control (chips when >1 artist, badge when 1) ---------- */
+  function renderArtistControl() {
+    el.artistFilters.textContent = "";
+    el.catalogArtist.textContent = "";
+
+    if (ARTISTS.length > 1) {
+      el.artistFilters.hidden = false;
+      var options = [{ id: "all", name: "All Artists" }].concat(ARTISTS);
+      options.forEach(function (option) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip artist-chip";
+        btn.dataset.artist = option.id;
+        btn.setAttribute("aria-pressed", String(state.artist === option.id));
+
+        var label = document.createElement("span");
+        label.textContent = option.name;
+        var num = document.createElement("span");
+        num.className = "count";
+        num.setAttribute("aria-hidden", "true");
+        num.textContent = String(option.id === "all"
+          ? TRACKS.length
+          : TRACKS.filter(function (t) { return t.artistId === option.id; }).length);
+
+        btn.appendChild(label);
+        btn.appendChild(num);
+        el.artistFilters.appendChild(btn);
+      });
+    } else {
+      el.artistFilters.hidden = true;
+      var only = ARTISTS[0];
+      if (only) {
+        var badge = document.createElement("span");
+        badge.className = "artist-badge";
+        var dot = document.createElement("span");
+        dot.className = "artist-badge-dot";
+        dot.setAttribute("aria-hidden", "true");
+        badge.appendChild(dot);
+        badge.appendChild(document.createTextNode(only.name));
+        var sub = document.createElement("span");
+        sub.className = "artist-badge-role";
+        sub.textContent = "· " + (only.role || "Artist");
+        badge.appendChild(sub);
+        el.catalogArtist.appendChild(badge);
+      }
+    }
+  }
+
+  function updateArtistCounts() {
+    if (ARTISTS.length <= 1) return;
+    var filter = findFilter(state.filter);
+    var chips = el.artistFilters.querySelectorAll(".artist-chip");
+    for (var i = 0; i < chips.length; i++) {
+      var id = chips[i].dataset.artist;
+      var count = TRACKS.filter(function (t) {
+        return matchesArtist(t, id) && filter.match(t) && matchesSearch(t, state.search);
+      }).length;
+      var num = chips[i].querySelector(".count");
+      if (num) num.textContent = String(count);
+    }
   }
 
   /* ---------- Filters ---------- */
   function renderFilters() {
     el.filters.textContent = "";
     FILTERS.forEach(function (f) {
-      var count = TRACKS.filter(f.match).length;
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "filter-chip";
@@ -323,13 +606,25 @@
       label.textContent = f.label;
       var num = document.createElement("span");
       num.className = "count";
-      num.textContent = String(count);
       num.setAttribute("aria-hidden", "true");
 
       btn.appendChild(label);
       btn.appendChild(num);
       el.filters.appendChild(btn);
     });
+    updateFilterCounts();
+  }
+
+  function updateFilterCounts() {
+    var chips = el.filters.querySelectorAll(".filter-chip");
+    for (var i = 0; i < chips.length; i++) {
+      var filter = findFilter(chips[i].dataset.filter);
+      var count = TRACKS.filter(function (t) {
+        return matchesArtist(t, state.artist) && matchesSearch(t, state.search) && filter.match(t);
+      }).length;
+      var num = chips[i].querySelector(".count");
+      if (num) num.textContent = String(count);
+    }
   }
 
   function setFilter(key) {
@@ -339,6 +634,19 @@
       chips[i].setAttribute("aria-pressed", String(chips[i].dataset.filter === key));
     }
     renderGrid();
+    updateArtistCounts();
+    updateTransportPosition();
+  }
+
+  function setArtistFilter(id) {
+    state.artist = id;
+    var chips = el.artistFilters.querySelectorAll(".artist-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", String(chips[i].dataset.artist === id));
+    }
+    renderGrid();
+    updateFilterCounts();
+    updateTransportPosition();
   }
 
   /* ---------- Track grid ---------- */
@@ -387,7 +695,7 @@
     card.className = "track-card";
     card.dataset.id = track.id;
     card.setAttribute("aria-pressed", String(state.trackId === track.id));
-    card.setAttribute("aria-label", track.title + " — 플레이어에서 듣기");
+    card.setAttribute("aria-label", track.title + " — " + artistName(track) + " · 플레이어에서 듣기");
 
     var art = document.createElement("span");
     art.className = "card-art";
@@ -406,6 +714,10 @@
 
     var body = document.createElement("span");
     body.className = "card-body";
+
+    var artist = document.createElement("span");
+    artist.className = "card-artist";
+    artist.textContent = artistName(track);
 
     var title = document.createElement("span");
     title.className = "card-title";
@@ -429,6 +741,7 @@
     meta.appendChild(tag);
     meta.appendChild(date);
 
+    body.appendChild(artist);
     body.appendChild(title);
     body.appendChild(desc);
     body.appendChild(meta);
@@ -439,20 +752,21 @@
   }
 
   function renderGrid() {
-    var filter = null;
-    for (var i = 0; i < FILTERS.length; i++) {
-      if (FILTERS[i].key === state.filter) filter = FILTERS[i];
-    }
-    if (!filter) filter = FILTERS[0];
-
-    var visible = TRACKS.filter(filter.match);
+    var visible = getVisibleTracks();
     var frag = document.createDocumentFragment();
     visible.forEach(function (track) {
       frag.appendChild(createCard(track));
     });
     el.grid.textContent = "";
     el.grid.appendChild(frag);
+
+    if (visible.length === 0) {
+      el.emptyNote.textContent = state.search
+        ? "‘" + state.search + "’에 맞는 곡이 없어요. 다른 검색어나 필터를 시도해 보세요."
+        : "이 분류에는 아직 곡이 없어요. 다른 필터를 골라 보세요.";
+    }
     el.emptyNote.hidden = visible.length > 0;
+    updateTransportPosition();
   }
 
   function updateActiveCard() {
@@ -463,6 +777,17 @@
   }
 
   /* ---------- Dock / player ---------- */
+  function updateTransportPosition() {
+    if (!el.dockPosition) return;
+    var seq = getSequence();
+    var index = -1;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].id === state.trackId) { index = i; break; }
+    }
+    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+    el.dockPosition.textContent = (index >= 0 ? pad(index + 1) : "--") + " / " + pad(seq.length);
+  }
+
   function renderDock(options) {
     options = options || {};
     var track = findTrack(state.trackId) || TRACKS[0];
@@ -479,6 +804,7 @@
     el.dockDesc.textContent = track.desc;
     el.dockTag.textContent = track.tag;
     el.dockDate.textContent = formatDate(track.date);
+    if (el.dockArtist) el.dockArtist.textContent = artistName(track);
 
     var hasBoth = Boolean(track.spotify && track.youtube);
     el.sourceToggle.hidden = !hasBoth;
@@ -516,6 +842,7 @@
         /* ignore — e.g. sandboxed preview */
       }
     }
+    updateTransportPosition();
   }
 
   function maybeScrollToDock() {
@@ -541,7 +868,38 @@
     if (options.fromCard) maybeScrollToDock();
   }
 
-  /* ---------- Toast + share ---------- */
+  /* ---------- Prev / Next / Shuffle ---------- */
+  function stepTrack(direction) {
+    var seq = getSequence();
+    if (!seq.length) return;
+    var index = -1;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].id === state.trackId) { index = i; break; }
+    }
+    var nextIndex;
+    if (index === -1) {
+      nextIndex = direction > 0 ? 0 : seq.length - 1;
+    } else {
+      nextIndex = (index + direction + seq.length) % seq.length;
+    }
+    selectTrack(seq[nextIndex].id, { updateHash: true });
+  }
+
+  function shuffleTrack() {
+    var seq = getSequence();
+    if (!seq.length) return;
+    if (seq.length === 1) {
+      selectTrack(seq[0].id, { updateHash: true });
+      showToast("카탈로그에 곡이 하나뿐이에요 · Only one track here");
+      return;
+    }
+    var candidates = seq.filter(function (t) { return t.id !== state.trackId; });
+    var pick = candidates[Math.floor(Math.random() * candidates.length)];
+    selectTrack(pick.id, { updateHash: true });
+    showToast("Shuffle · " + pick.title);
+  }
+
+  /* ---------- Toast + share/copy ---------- */
   function showToast(message) {
     el.toast.textContent = message;
     el.toast.classList.add("is-visible");
@@ -571,11 +929,11 @@
     return ok;
   }
 
-  function shareLink() {
+  function copyTrackLink() {
     var url = window.location.href.split("#")[0] + "#" + encodeURIComponent(state.trackId);
     function done(ok) {
       if (ok) {
-        showToast("링크를 복사했어요 · Link copied");
+        showToast("트랙 링크를 복사했어요 · Track link copied");
       } else {
         showToast("복사에 실패했어요. 주소창의 링크를 복사해 주세요.");
       }
@@ -605,13 +963,58 @@
     setFilter(chip.dataset.filter);
   });
 
+  el.artistFilters.addEventListener("click", function (event) {
+    var chip = event.target.closest ? event.target.closest(".artist-chip") : null;
+    if (!chip) return;
+    setArtistFilter(chip.dataset.artist);
+  });
+
   el.grid.addEventListener("click", function (event) {
     var card = event.target.closest ? event.target.closest(".track-card") : null;
     if (!card) return;
     selectTrack(card.dataset.id, { fromCard: true });
   });
 
-  el.shareBtn.addEventListener("click", shareLink);
+  el.rosterGrid.addEventListener("click", function (event) {
+    var btn = event.target.closest ? event.target.closest("[data-view-artist]") : null;
+    if (!btn) return;
+    var id = btn.dataset.viewArtist;
+    if (ARTISTS.length > 1) setArtistFilter(id);
+    state.search = "";
+    el.searchInput.value = "";
+    el.searchClear.hidden = true;
+    setFilter("all");
+    var behavior = prefersReducedMotion.matches ? "auto" : "smooth";
+    var catalog = document.getElementById("catalog");
+    if (catalog) catalog.scrollIntoView({ behavior: behavior, block: "start" });
+  });
+
+  var onSearchInput = function () {
+    state.search = el.searchInput.value.trim();
+    el.searchClear.hidden = state.search.length === 0;
+    renderGrid();
+    updateFilterCounts();
+    updateArtistCounts();
+  };
+  el.searchInput.addEventListener("input", onSearchInput);
+  el.searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && el.searchInput.value) {
+      event.preventDefault();
+      el.searchInput.value = "";
+      onSearchInput();
+    }
+  });
+  el.searchClear.addEventListener("click", function () {
+    el.searchInput.value = "";
+    onSearchInput();
+    el.searchInput.focus();
+  });
+
+  el.shuffleBtn.addEventListener("click", shuffleTrack);
+  el.prevBtn.addEventListener("click", function () { stepTrack(-1); });
+  el.nextBtn.addEventListener("click", function () { stepTrack(1); });
+  el.copyTrackBtn.addEventListener("click", copyTrackLink);
+  el.shareBtn.addEventListener("click", copyTrackLink);
 
   window.addEventListener("hashchange", function () {
     var id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
@@ -625,6 +1028,8 @@
   /* ---------- Init ---------- */
   function init() {
     renderStats();
+    renderRoster();
+    renderArtistControl();
     renderFilters();
     renderGrid();
 

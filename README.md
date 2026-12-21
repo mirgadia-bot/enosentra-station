@@ -1,32 +1,96 @@
-# enosentra — Listening Station
+# Arcadia Music Labs — Listening Station
 
 **Live:** https://mirgadia-bot.github.io/enosentra-station/
 
-One clean place to listen to all released **enosentra** tracks with playable Spotify and YouTube embeds.
+The official **Arcadia Music Labs** Label Listening Station — one refined place to listen to every
+release from the label with playable Spotify and YouTube embeds.
 
-- Spotify Artist: https://open.spotify.com/artist/4MKgRTEYrfeQdI6h3dPcb3
-- YouTube Channel: https://www.youtube.com/@enosentra-music
+- Founding artist: **enosentra** — https://open.spotify.com/artist/4MKgRTEYrfeQdI6h3dPcb3
+- YouTube: https://www.youtube.com/@enosentra-music
 
 ## Features
 
-- Featured player dock with a Spotify / YouTube toggle for every track
-- Genre & mood filter chips (All, Spotify, Chill / Indie, Folk / Ballad, Pop / Electronic, Jazz / Hip-Hop, Holiday)
-- Responsive track grid with cover art and source badges
-- Share-link copy button (deep-links the selected track via `#track-id`)
+- **Label roster** — artist cards generated from the `ARTISTS` array (currently showcasing the
+  founding artist, ready for the next signings)
+- **Featured player dock** with a Spotify / YouTube toggle for every track (Spotify by default)
+- **Prev / Next / Shuffle** transport controls + **Copy track link** (with toast)
+- Crisp Now Playing metadata: artist · title · genre · date
+- **Catalog search** (title / mood / tag / artist) plus genre & mood filter chips with live counts
+  (All, Spotify, Chill / Indie, Folk / Ballad, Pop / Electronic, Jazz / Hip-Hop, Holiday)
+- Responsive track grid with cover art, artist name and source badges
+- Deep links: `#<track-id>` opens that track in the player (e.g. `/#o-santa`)
 - Open Graph / Twitter preview image for KakaoTalk and other messengers
 - Pure static HTML/CSS/JS — no backend, no build step
 
 ## Structure
 
 ```
-index.html        page markup + meta tags
-styles.css        dark "midnight listening station" theme
-app.js            public catalog data, filters, dock player, share
-assets/covers/    640×640 cover art (22 tracks)
+index.html            page markup + meta tags
+styles.css            "midnight listening room" theme (warm gold / cool periwinkle accents)
+app.js                ARTISTS + TRACKS catalog data, roster, filters, search, dock player
+assets/emblem.svg     Arcadia Music Labs emblem
+assets/favicon.svg    favicon
+assets/apple-touch-icon.png
 assets/og-image.jpg   1200×630 social preview
-assets/favicon.svg · assets/apple-touch-icon.png
+assets/covers/        640×640 cover art
+.nojekyll             keep for GitHub Pages
 ```
 
-## Updating the catalog
+## Adding a new artist
 
-Add or edit a track in the `TRACKS` array at the top of `app.js` (title, official Spotify track ID, YouTube video ID, cover path, tag, short descriptor, release date) and drop its 640×640 cover into `assets/covers/`.
+1. Append an entry to the `ARTISTS` array at the top of `app.js`:
+
+   ```js
+   {
+     id: "artist-slug",
+     name: "Artist Name",
+     role: "Artist",                       // e.g. "Founding Artist" / "New Signing"
+     tagline: "한 줄 소개.",
+     taglineEn: "One-line English tagline.",
+     bio: "짧은 공개 바이오.",
+     spotify: "https://open.spotify.com/artist/…",
+     youtube: "https://www.youtube.com/@…",
+     avatar: "",                           // optional: "assets/artists/artist-slug.jpg" (square, ≥240px)
+     accentFrom: "#f2b980",
+     accentTo: "#8ea2ff"
+   }
+   ```
+
+2. That's it — a new roster card is rendered automatically, the hero artist count updates, and as
+   soon as there are two or more artists, **artist filter chips** appear in the catalog (with one
+   artist, a single artist badge is shown instead).
+3. Drop an optional square avatar at `assets/artists/<id>.jpg`; without one, a serif monogram is
+   drawn from the artist's first letter.
+
+## Adding a new track
+
+1. Add an entry to the `TRACKS` array in `app.js`:
+
+   ```js
+   {
+     id: "track-slug",            // used for #hash deep links and the cover filename
+     artistId: "enosentra",       // must match an id in ARTISTS
+     title: "Track Title",
+     spotify: "SpotifyTrackId",   // optional but recommended
+     youtube: "YouTubeVideoId",   // optional but recommended
+     cover: "assets/covers/track-slug.jpg",
+     tag: "Folk / Ballad",        // drives the genre/mood chips + search
+     desc: "Short public descriptor",
+     date: "2026-12-22"           // YYYY-MM-DD ("" shows the year)
+   }
+   ```
+
+2. Drop a 640×640 cover into `assets/covers/` using the same `id` filename.
+3. Track counts, filter counts, roster counts, Prev / Next / Shuffle and search all pick it up
+   automatically.
+
+## Updating the social preview
+
+`assets/og-image.jpg` is 1200×630. Keep the wordmark, emblem, tagline and collaged covers in sync
+whenever the label name or roster changes, and leave the image at
+`https://mirgadia-bot.github.io/enosentra-station/assets/og-image.jpg`.
+
+## Deploy
+
+Push to `main` on `mirgadia-bot/enosentra-station`; GitHub Pages serves the repository root.
+Keep `.nojekyll` in place.
