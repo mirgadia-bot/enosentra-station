@@ -18,7 +18,7 @@
       bio: "아르카디아 뮤직 랩스의 창립 아티스트. 몽환적인 신스팝과 따뜻한 포크 발라드, 재즈 힙합을 넘나드는 곡들을 들려줍니다.",
       spotify: "https://open.spotify.com/artist/4MKgRTEYrfeQdI6h3dPcb3",
       youtube: "https://www.youtube.com/@enosentra-music",
-      avatar: "",
+      avatar: "assets/enosentra-logo.jpg",
       accentFrom: "#f2b980",
       accentTo: "#8ea2ff"
     }
@@ -296,6 +296,7 @@
     dockTag: document.getElementById("dockTag"),
     dockDate: document.getElementById("dockDate"),
     dockArtist: document.getElementById("dockArtist"),
+    dockArtistBadge: document.getElementById("dockArtistBadge"),
     dockPosition: document.getElementById("dockPosition"),
     dockPlayer: document.getElementById("dockPlayer"),
     dockExternal: document.getElementById("dockExternal"),
@@ -419,16 +420,17 @@
   /* ---------- Roster ---------- */
   function makeArtistAvatar(artist) {
     var avatar = document.createElement("div");
-    avatar.className = "artist-avatar";
+    avatar.className = artist.avatar ? "artist-avatar has-logo" : "artist-avatar";
     avatar.style.setProperty("--av-from", artist.accentFrom || "#f2b980");
     avatar.style.setProperty("--av-to", artist.accentTo || "#8ea2ff");
     if (artist.avatar) {
       var img = document.createElement("img");
       img.src = artist.avatar;
-      img.alt = artist.name + " 프로필";
-      img.width = 240;
-      img.height = 240;
+      img.alt = artist.name + " 로고";
+      img.width = 512;
+      img.height = 512;
       img.loading = "lazy";
+      img.decoding = "async";
       avatar.appendChild(img);
     } else {
       var mono = document.createElement("span");
@@ -815,6 +817,17 @@
     el.dockTag.textContent = track.tag;
     el.dockDate.textContent = formatDate(track.date);
     if (el.dockArtist) el.dockArtist.textContent = artistName(track);
+    if (el.dockArtistBadge) {
+      var dockArtistData = findArtist(track.artistId);
+      var badgeImg = el.dockArtistBadge.querySelector("img");
+      if (dockArtistData && dockArtistData.avatar && badgeImg) {
+        badgeImg.src = dockArtistData.avatar;
+        badgeImg.alt = dockArtistData.name + " 로고";
+        el.dockArtistBadge.hidden = false;
+      } else {
+        el.dockArtistBadge.hidden = true;
+      }
+    }
 
     var hasBoth = Boolean(track.spotify && track.youtube);
     el.sourceToggle.hidden = !hasBoth;

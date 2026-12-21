@@ -35,6 +35,7 @@ assets/arcadia-emblem.png  official arch emblem — transparent PNG (navbar, foo
 assets/favicon.png         favicon (128×128, emblem on midnight)
 assets/apple-touch-icon.png  180×180 home-screen icon (emblem on midnight #0B0E17)
 assets/og-image.jpg        1200×630 social preview
+assets/enosentra-logo.jpg  512×512 official enosentra artist logo (from the Suno artist profile)
 assets/covers/        640×640 cover art
 .nojekyll             keep for GitHub Pages
 ```
