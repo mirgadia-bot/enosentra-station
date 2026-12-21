@@ -463,12 +463,12 @@
       name.className = "artist-name";
       name.textContent = artist.name;
 
+      var motto = null;
       if (artist.motto) {
-        var motto = document.createElement("p");
+        motto = document.createElement("p");
         motto.className = "artist-motto";
         motto.lang = "en";
         motto.textContent = artist.motto;
-        info.appendChild(motto);
       }
 
       var tagline = document.createElement("p");
@@ -501,6 +501,7 @@
 
       info.appendChild(role);
       info.appendChild(name);
+      if (motto) info.appendChild(motto);
       info.appendChild(tagline);
       info.appendChild(bio);
       info.appendChild(meta);
