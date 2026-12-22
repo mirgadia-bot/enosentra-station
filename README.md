@@ -22,6 +22,10 @@ release from the label with playable Spotify and YouTube embeds.
 - Responsive track grid with cover art, artist name and source badges
 - Deep links: `#<track-id>` opens that track in the player (e.g. `/#o-santa`)
 - Open Graph / Twitter preview image for KakaoTalk and other messengers
+- **Visitor ledger** — a footer plaque showing total + today visits, read from the free,
+  keyless Abacus counting API (`abacus.jasoncameron.dev`); one hit per tab session
+  (`sessionStorage`), local previews never increment, and the plaque stays hidden if the API
+  is unreachable
 - Pure static HTML/CSS/JS — no backend, no build step
 
 ## Structure

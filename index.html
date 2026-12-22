@@ -203,6 +203,20 @@
   </main>
 
   <footer class="site-footer">
+    <section class="visitor-ledger container" id="visitorLedger" aria-label="방문자 수" hidden>
+      <p class="ledger-eyebrow"><span class="ledger-pulse" aria-hidden="true"></span>Visitors to the Station</p>
+      <div class="ledger-figures">
+        <p class="ledger-figure" id="visitorTotalFig">
+          <span class="ledger-label" lang="en">Total</span>
+          <span class="ledger-num ledger-num-total" id="visitorTotal" aria-hidden="true">0</span>
+        </p>
+        <span class="ledger-rule" id="visitorRule" aria-hidden="true"></span>
+        <p class="ledger-figure" id="visitorTodayFig">
+          <span class="ledger-label" lang="en">Today</span>
+          <span class="ledger-num" id="visitorToday" aria-hidden="true">0</span>
+        </p>
+      </div>
+    </section>
     <div class="footer-inner container">
       <div class="footer-brand">
         <img src="assets/arcadia-emblem.png" alt="" width="34" height="34">

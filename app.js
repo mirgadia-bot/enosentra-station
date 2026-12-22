@@ -317,7 +317,13 @@
     nextBtn: document.getElementById("nextBtn"),
     copyTrackBtn: document.getElementById("copyTrackBtn"),
     toast: document.getElementById("toast"),
-    heroStats: document.getElementById("heroStats")
+    heroStats: document.getElementById("heroStats"),
+    visitorLedger: document.getElementById("visitorLedger"),
+    visitorTotal: document.getElementById("visitorTotal"),
+    visitorTotalFig: document.getElementById("visitorTotalFig"),
+    visitorToday: document.getElementById("visitorToday"),
+    visitorTodayFig: document.getElementById("visitorTodayFig"),
+    visitorRule: document.getElementById("visitorRule")
   };
 
   var toastTimer = null;
@@ -415,6 +421,125 @@
       : onSpotify + " on Spotify · " + onYoutube + " on YouTube";
     var artistText = ARTISTS.length + (ARTISTS.length === 1 ? " artist" : " artists");
     el.heroStats.textContent = TRACKS.length + " tracks · " + artistText + " · " + sourceText + " · 2026";
+  }
+
+  /* --------------------------------------------------------------------------
+     Visitor ledger — free, keyless counting API (Abacus, CORS-enabled JSON).
+     /hit/<namespace>/<key> increments and returns the new value;
+     /get/<namespace>/<key> reads without incrementing (404 = never hit yet).
+     One increment per tab session: sessionStorage remembers the KST day that
+     was counted, so a reload in the same tab only reads the numbers.
+     -------------------------------------------------------------------------- */
+  var VISITOR_API = "https://abacus.jasoncameron.dev";
+  var VISITOR_NAMESPACE = "arcadia-music-labs-station";
+  var VISITOR_TOTAL_KEY = "total-visits";
+  var VISITOR_SESSION_KEY = "arcadia-station-visit";
+  var VISITOR_TIMEOUT_MS = 6000;
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  /* YYYYMMDD in Asia/Seoul, so every visitor shares the label's "today". */
+  function kstDayStamp() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      var stamp = "";
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === "year" || parts[i].type === "month" || parts[i].type === "day") {
+          stamp += parts[i].value;
+        }
+      }
+      if (stamp.length === 8) return stamp;
+    } catch (e) { /* very old engine: fall through */ }
+    var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return "" + kst.getUTCFullYear() + pad2(kst.getUTCMonth() + 1) + pad2(kst.getUTCDate());
+  }
+
+  function isLocalPreview() {
+    var host = window.location.hostname;
+    return window.location.protocol === "file:" || host === "" || host === "localhost" ||
+      host === "127.0.0.1" || host === "[::1]" || host === "::1";
+  }
+
+  /* Returns the counter value, or null when the request failed. */
+  function requestVisitorCount(path) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, VISITOR_TIMEOUT_MS) : null;
+    var options = { mode: "cors", cache: "no-store" };
+    if (controller) options.signal = controller.signal;
+    return fetch(VISITOR_API + path, options)
+      .then(function (response) {
+        if (response.status === 404) return 0; /* key not created yet */
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json().then(function (data) {
+          if (!data || typeof data.value !== "number" || !isFinite(data.value)) throw new Error("Bad payload");
+          return data.value;
+        });
+      })
+      .then(function (value) {
+        if (timer) clearTimeout(timer);
+        return value;
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        return null;
+      });
+  }
+
+  function formatCount(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function renderVisitorLedger(total, today) {
+    if (!el.visitorLedger) return;
+    if (total === null && today === null) return; /* API unreachable: stay hidden */
+
+    if (total !== null && el.visitorTotal) {
+      el.visitorTotal.textContent = formatCount(total);
+      if (el.visitorTotalFig) {
+        el.visitorTotalFig.setAttribute("aria-label", "누적 방문 " + formatCount(total) + "회");
+      }
+    } else if (el.visitorTotalFig) {
+      el.visitorTotalFig.hidden = true;
+    }
+
+    if (today !== null && el.visitorToday) {
+      el.visitorToday.textContent = formatCount(today);
+      if (el.visitorTodayFig) {
+        el.visitorTodayFig.setAttribute("aria-label", "오늘 방문 " + formatCount(today) + "회");
+      }
+    } else if (el.visitorTodayFig) {
+      el.visitorTodayFig.hidden = true;
+    }
+
+    if (el.visitorRule && (total === null || today === null)) el.visitorRule.hidden = true;
+    el.visitorLedger.hidden = false;
+  }
+
+  function initVisitorLedger() {
+    if (!el.visitorLedger) return;
+    var day = kstDayStamp();
+    var countedDay = null;
+    try { countedDay = window.sessionStorage.getItem(VISITOR_SESSION_KEY); } catch (e) {}
+    /* Local previews read the numbers but never bump them. */
+    var alreadyCounted = isLocalPreview() || countedDay === day;
+    var verb = alreadyCounted ? "/get/" : "/hit/";
+
+    var totalPath = verb + VISITOR_NAMESPACE + "/" + VISITOR_TOTAL_KEY;
+    var todayPath = verb + VISITOR_NAMESPACE + "/day-" + day;
+
+    Promise.all([requestVisitorCount(totalPath), requestVisitorCount(todayPath)]).then(function (results) {
+      var total = results[0];
+      var today = results[1];
+      if (total === null && today === null) return;
+      if (!alreadyCounted) {
+        try { window.sessionStorage.setItem(VISITOR_SESSION_KEY, day); } catch (e) {}
+      }
+      renderVisitorLedger(total, today);
+    });
   }
 
   /* ---------- Roster ---------- */
@@ -1055,6 +1180,7 @@
     renderArtistControl();
     renderFilters();
     renderGrid();
+    initVisitorLedger();
 
     var initialId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
     var initialTrack = findTrack(initialId) || TRACKS[0];
