@@ -446,13 +446,15 @@
       var parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
       }).formatToParts(new Date());
-      var stamp = "";
+      /* formatToParts follows the locale's order (en-US: month/day/year),
+         so collect each piece by its type rather than by position. */
+      var year = "", month = "", date = "";
       for (var i = 0; i < parts.length; i++) {
-        if (parts[i].type === "year" || parts[i].type === "month" || parts[i].type === "day") {
-          stamp += parts[i].value;
-        }
+        if (parts[i].type === "year") year = parts[i].value;
+        else if (parts[i].type === "month") month = parts[i].value;
+        else if (parts[i].type === "day") date = parts[i].value;
       }
-      if (stamp.length === 8) return stamp;
+      if (year.length === 4 && month.length === 2 && date.length === 2) return year + month + date;
     } catch (e) { /* very old engine: fall through */ }
     var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
     return "" + kst.getUTCFullYear() + pad2(kst.getUTCMonth() + 1) + pad2(kst.getUTCDate());
