@@ -27,6 +27,39 @@
   /* Public catalog only: title, public track IDs, public cover art, mood tag. */
   var TRACKS = [
     {
+      id: "happy-birthday-to-you",
+      artistId: "enosentra",
+      title: "Happy Birthday to You",
+      spotify: "4FMq6Rh9BDlN6WRFid1y0y",
+      youtube: "",
+      cover: "assets/covers/happy-birthday-to-you.jpg",
+      tag: "Folk / Ballad",
+      desc: "Birthday single",
+      date: "2026-12-26"
+    },
+    {
+      id: "oh-its-christmas-again",
+      artistId: "enosentra",
+      title: "Oh, It's Christmas Again!",
+      spotify: "7awwvE4NvLusTc2bfZb6uS",
+      youtube: "",
+      cover: "assets/covers/oh-its-christmas-again.jpg",
+      tag: "Jazz / Holiday",
+      desc: "Holiday pop single",
+      date: "2026-12-25"
+    },
+    {
+      id: "nahollo-christmas",
+      artistId: "enosentra",
+      title: "나홀로 크리스마스",
+      spotify: "5b84OSeWyQ2Fjfo4bikouH",
+      youtube: "",
+      cover: "assets/covers/nahollo-christmas.jpg",
+      tag: "Jazz / Holiday",
+      desc: "Korean holiday single",
+      date: "2026-12-23"
+    },
+    {
       id: "o-santa",
       artistId: "enosentra",
       title: "오, 산타",
