@@ -320,6 +320,7 @@
     { key: "chill", label: "Chill / Indie", match: function (t) { return t.tag.indexOf("Chill") !== -1; } },
     { key: "folk", label: "Folk / Ballad", match: function (t) { return t.tag.indexOf("Folk") !== -1; } },
     { key: "pop", label: "Pop / Electronic", match: function (t) { return t.tag.indexOf("Pop") !== -1; } },
+    { key: "rock", label: "Rock", match: function (t) { return t.tag.indexOf("Rock") !== -1; } },
     { key: "jazz", label: "Jazz / Hip-Hop", match: function (t) { return t.tag.indexOf("Hip-Hop") !== -1; } },
     { key: "holiday", label: "Holiday", match: function (t) { return t.tag.indexOf("Holiday") !== -1; } }
   ];
