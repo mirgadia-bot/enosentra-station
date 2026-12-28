@@ -27,11 +27,22 @@
   /* Public catalog only: title, public track IDs, public cover art, mood tag. */
   var TRACKS = [
     {
+      id: "uncompleted-mission-of-life",
+      artistId: "enosentra",
+      title: "Uncompleted Mission of Life",
+      spotify: "63TZP4NiGhK37s9ZTwycGe",
+      youtube: "aZQ6I_v8Tj8",
+      cover: "assets/covers/uncompleted-mission-of-life.jpg",
+      tag: "Rock / Alternative",
+      desc: "Spirit rock · Unfinished journey",
+      date: "2026-12-28"
+    },
+    {
       id: "happy-birthday-to-you",
       artistId: "enosentra",
       title: "Happy Birthday to You",
       spotify: "4FMq6Rh9BDlN6WRFid1y0y",
-      youtube: "",
+      youtube: "rSJN9Cg0JoM",
       cover: "assets/covers/happy-birthday-to-you.jpg",
       tag: "Folk / Ballad",
       desc: "Birthday single",
@@ -42,7 +53,7 @@
       artistId: "enosentra",
       title: "Oh, It's Christmas Again!",
       spotify: "7awwvE4NvLusTc2bfZb6uS",
-      youtube: "",
+      youtube: "8WNnpfHyets",
       cover: "assets/covers/oh-its-christmas-again.jpg",
       tag: "Jazz / Holiday",
       desc: "Holiday pop single",
@@ -53,7 +64,7 @@
       artistId: "enosentra",
       title: "나홀로 크리스마스",
       spotify: "5b84OSeWyQ2Fjfo4bikouH",
-      youtube: "",
+      youtube: "K_EjzkBQ9vo",
       cover: "assets/covers/nahollo-christmas.jpg",
       tag: "Jazz / Holiday",
       desc: "Korean holiday single",
